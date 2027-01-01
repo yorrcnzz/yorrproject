@@ -321,5 +321,19 @@ pengamat.unobserve(x.target);
 },{threshold:0.12});
 kotakPanel.forEach(k=>pengamat.observe(k));
 </script>
+<script>
+function cekKotak(){
+document.querySelectorAll('.produk').forEach(function(k,i){
+const posisi=k.getBoundingClientRect();
+if(posisi.top<window.innerHeight-40 && !k.classList.contains('muncul')){
+setTimeout(function(){k.classList.add('muncul')},(i%2)*220);
+}
+});
+}
+window.addEventListener('scroll',cekKotak,{passive:true});
+window.addEventListener('touchmove',cekKotak,{passive:true});
+setInterval(cekKotak,400);
+cekKotak();
+</script>
 </body>
 </html>
