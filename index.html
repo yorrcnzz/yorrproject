@@ -568,5 +568,58 @@ input.addEventListener('keydown',function(e){if(e.key==='Enter')cari();});
 const kotakLagu=document.getElementById('ytBox');
 if(kotakLagu)kotakLagu.remove();
 </script>
+<div id="player" style="display:none"></div>
+<audio id="mp3"></audio>
+<div id="playlist"></div>
+<button onclick="togglePlay()">⏯ Play / Pause</button>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+const songs = [
+  {title:"Gata Only Slowend", yt:"nkjEQ5QORuE"},
+  {title:"Creep", yt:"XFkzRNyygfk"},
+  {title:"Antara Benci Dan Rindu", yt:"Z3JwYUBj6Zk"},
+  {title:"Yorr Music Special", yt:"EEiW9IDuVJ4"},
+  {title:"Mary On A Cross", yt:"NmxFxBiCrL4"},
+  {title:"Canon", yt:"XZgiNnGB8m4"},
+  {title:"Anatha ザイ", yt:"RAk86V7kgIU"},
+  {title:"Monolog", mp3:"https://files.catbox.moe/0luf3e.mp3"},
+];
+
+let player, current = -1;
+const audio = document.getElementById('mp3');
+
+function onYouTubeIframeAPIReady(){
+  player = new YT.Player('player', {height:'0', width:'0'});
+}
+function playSong(i){
+  current = i;
+  const s = songs[i];
+  if(s.mp3){
+    if(player) player.pauseVideo();
+    audio.src = s.mp3;
+    audio.play();
+  } else {
+    audio.pause();
+    player.loadVideoById(s.yt);
+  }
+}
+const list = document.getElementById('playlist');
+songs.forEach((s,i)=>{
+  const b = document.createElement('button');
+  b.textContent = (i+1) + ". " + s.title;
+  b.style.display = "block";
+  b.onclick = () => playSong(i);
+  list.appendChild(b);
+});
+function togglePlay(){
+  if(current === -1) return playSong(0);
+  if(songs[current].mp3){
+    audio.paused ? audio.play() : audio.pause();
+  } else {
+    player.getPlayerState() === 1 ? player.pauseVideo() : player.playVideo();
+  }
+}
+</script>
 </body>
 </html>
