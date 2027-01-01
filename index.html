@@ -346,5 +346,39 @@ k.classList.remove('muncul');
 });
 },200);
 </script>
+<style>
+#tombolMusik{position:fixed;right:16px;bottom:16px;z-index:99;width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,196,0,.7);background:rgba(0,0,0,.7);color:#ffc400;font-size:24px;box-shadow:0 0 18px rgba(255,196,0,.45)}
+#tombolMusik:active{transform:scale(.94)}
+</style>
+<button id="tombolMusik">▶</button>
+<script>
+const musik=new Audio('https://files.catbox.moe/0luf3e.mp3');
+musik.loop=true;
+musik.volume=0.55;
+musik.preload='auto';
+const tombolMusik=document.getElementById('tombolMusik');
+let musikJalan=false;
+function nyalakanMusik(){
+musik.play().then(function(){
+musikJalan=true;
+tombolMusik.textContent='❚❚';
+}).catch(function(){});
+}
+function matikanMusik(){
+musik.pause();
+musikJalan=false;
+tombolMusik.textContent='▶';
+}
+document.addEventListener('touchstart',function(){
+if(!musikJalan)nyalakanMusik();
+},{once:true});
+document.addEventListener('click',function(){
+if(!musikJalan)nyalakanMusik();
+},{once:true});
+tombolMusik.addEventListener('click',function(e){
+e.stopPropagation();
+if(musikJalan){matikanMusik()}else{nyalakanMusik()}
+});
+</script>
 </body>
 </html>
