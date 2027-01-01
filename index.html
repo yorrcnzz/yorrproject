@@ -108,5 +108,20 @@ setTimeout(ketik,jeda);
 }
 setTimeout(ketik,700);
 </script>
+<style>
+.planet{position:fixed;z-index:1;border-radius:50%;pointer-events:none;animation:melayang 7s ease-in-out infinite}
+@keyframes melayang{50%{transform:translateY(-16px)}}
+.planet1{width:130px;height:130px;top:70px;right:-38px;background:radial-gradient(circle at 32% 30%,#ffd9a0,#ff8a3d 45%,#8a3b12 78%,#2a1005);box-shadow:0 0 55px rgba(255,138,61,.45);opacity:.9}
+.planet2{width:76px;height:76px;top:340px;left:-24px;background:radial-gradient(circle at 32% 30%,#bdefff,#3da9fc 48%,#174a8b 80%,#061a33);box-shadow:0 0 42px rgba(61,169,252,.5);animation-delay:1.4s;opacity:.9}
+.planet3{width:52px;height:52px;bottom:150px;right:22px;background:radial-gradient(circle at 32% 30%,#ffc2dd,#ff5da2 50%,#8b174a 82%,#2b0617);box-shadow:0 0 34px rgba(255,93,162,.45);animation-delay:2.6s;opacity:.85}
+.saturnus{width:92px;height:92px;bottom:70px;left:18px;background:radial-gradient(circle at 32% 30%,#fff3c4,#e8c476 48%,#9a742f 80%,#332408);box-shadow:0 0 44px rgba(232,196,118,.4);animation-delay:.8s;opacity:.9}
+.saturnus:after{content:"";position:absolute;left:50%;top:50%;width:168px;height:42px;border:7px solid rgba(255,226,160,.75);border-radius:50%;transform:translate(-50%,-50%) rotate(-16deg)}
+.bulan{width:34px;height:34px;top:190px;left:34px;background:radial-gradient(circle at 35% 32%,#fff,#cfcfcf 52%,#777 82%,#333);box-shadow:0 0 26px rgba(255,255,255,.55);animation-delay:3.4s;opacity:.9}
+</style>
+<div class="planet planet1"></div>
+<div class="planet planet2"></div>
+<div class="planet planet3"></div>
+<div class="planet saturnus"></div>
+<div class="planet bulan"></div>
 </body>
 </html>
