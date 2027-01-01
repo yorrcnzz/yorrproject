@@ -621,5 +621,80 @@ function togglePlay(){
   }
 }
 </script>
+<div id="ytPlayer" style="display:none"></div>
+<audio id="mp3Player"></audio>
+
+<div id="musicMenu">
+  <div id="musicHead">
+    <span>🎵 Pilih Lagu</span>
+    <button id="playPauseBtn">▶</button>
+  </div>
+  <div id="musicList"></div>
+</div>
+<button id="musicBtn">🎵</button>
+
+<style>
+#musicBtn{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;border:2px solid #ffb300;background:#000;color:#ffb300;font-size:24px;z-index:9999;cursor:pointer}
+#musicMenu{display:none;position:fixed;right:18px;bottom:86px;width:250px;background:rgba(0,0,0,.92);border:1px solid #ffb300;border-radius:16px;padding:12px;z-index:9999;color:#fff}
+#musicHead{display:flex;justify-content:space-between;align-items:center;color:#ffb300;font-weight:bold;margin-bottom:10px}
+#playPauseBtn{background:#ffb300;border:none;border-radius:50%;width:36px;height:36px;cursor:pointer}
+.songBtn{display:block;width:100%;text-align:left;background:#1a1a1a;color:#fff;border:1px solid #333;border-radius:10px;padding:10px;margin:6px 0;cursor:pointer}
+.songBtn.active{border-color:#ffb300;color:#ffb300}
+</style>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+const songs=[
+ {title:"Gata Only Slowend",yt:"nkjEQ5QORuE"},
+ {title:"Creep",yt:"XFkzRNyygfk"},
+ {title:"Antara Benci Dan Rindu",yt:"Z3JwYUBj6Zk"},
+ {title:"Yorr Music Special",yt:"EEiW9IDuVJ4"},
+ {title:"Mary On A Cross",yt:"NmxFxBiCrL4"},
+ {title:"Canon",yt:"XZgiNnGB8m4"},
+ {title:"Anatha ザイ",yt:"RAk86V7kgIU"},
+ {title:"Monolog",mp3:"https://files.catbox.moe/0luf3e.mp3"}
+];
+let player,current=-1,playing=false;
+const audio=document.getElementById('mp3Player');
+const menu=document.getElementById('musicMenu');
+const list=document.getElementById('musicList');
+const pp=document.getElementById('playPauseBtn');
+
+document.getElementById('musicBtn').onclick=()=>{
+  menu.style.display=menu.style.display==='block'?'none':'block';
+};
+function onYouTubeIframeAPIReady(){
+  player=new YT.Player('ytPlayer',{height:'0',width:'0'});
+}
+function playSong(i){
+  current=i; playing=true; pp.textContent='⏸';
+  document.querySelectorAll('.songBtn').forEach((b,j)=>b.classList.toggle('active',j===i));
+  if(songs[i].mp3){
+    if(player&&player.pauseVideo)player.pauseVideo();
+    audio.src=songs[i].mp3; audio.play();
+  }else{
+    audio.pause();
+    player.loadVideoById(songs[i].yt);
+  }
+}
+songs.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.className='songBtn';
+  b.textContent=(i+1)+'. '+s.title;
+  b.onclick=()=>playSong(i);
+  list.appendChild(b);
+});
+pp.onclick=()=>{
+  if(current===-1)return playSong(0);
+  if(songs[current].mp3){
+    audio.paused?audio.play():audio.pause();
+    playing=!audio.paused;
+  }else{
+    playing?player.pauseVideo():player.playVideo();
+    playing=!playing;
+  }
+  pp.textContent=playing?'⏸':'▶';
+};
+</script>
 </body>
 </html>
