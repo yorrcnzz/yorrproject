@@ -771,5 +771,14 @@ pp.onclick=()=>{
   };
 })();
 </script>
+<script>
+try{
+  musik.pause();
+  musik.loop=false;
+  musik.removeAttribute('src');
+  musik.load();
+  musik.play=function(){return Promise.resolve();};
+}catch(e){}
+</script>
 </body>
 </html>
