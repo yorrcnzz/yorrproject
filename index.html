@@ -780,5 +780,40 @@ try{
   musik.play=function(){return Promise.resolve();};
 }catch(e){}
 </script>
+<button id="mataBtn">👁️</button>
+<div id="modeYorr">MODE<br>YORRMUSIC</div>
+
+<style>
+#mataBtn{position:fixed;top:16px;right:16px;z-index:10000;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,196,0,.7);background:rgba(0,0,0,.55);font-size:20px;cursor:pointer}
+#modeYorr{display:none;position:fixed;inset:0;z-index:9000;align-items:center;justify-content:center;text-align:center;pointer-events:none;font-size:42px;font-weight:900;letter-spacing:6px;line-height:1.3;color:transparent;-webkit-text-stroke:1px rgba(255,196,0,.45);text-shadow:0 0 25px rgba(255,196,0,.25)}
+</style>
+
+<script>
+(function(){
+  var sembunyi=false;
+  var mata=document.getElementById('mataBtn');
+  var mode=document.getElementById('modeYorr');
+  var simpan=[];
+
+  mata.onclick=function(){
+    sembunyi=!sembunyi;
+    mata.textContent=sembunyi?'🙈':'👁️';
+    mode.style.display=sembunyi?'flex':'none';
+
+    if(sembunyi){
+      simpan=[];
+      Array.prototype.forEach.call(document.body.children,function(el){
+        if(['mataBtn','modeYorr','musicBtn','musicMenu'].indexOf(el.id)>-1)return;
+        if(el.tagName==='SCRIPT'||el.tagName==='STYLE')return;
+        simpan.push({el:el,display:el.style.display});
+        el.style.display='none';
+      });
+    }else{
+      simpan.forEach(function(x){x.el.style.display=x.display;});
+      simpan=[];
+    }
+  };
+})();
+</script>
 </body>
 </html>
