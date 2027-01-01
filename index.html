@@ -261,5 +261,43 @@ document.querySelector('main').appendChild(sec);
 .produk pre{font-size:11px;line-height:1.7;margin:10px 0 12px;word-break:break-word}
 .produk a{padding:11px 4px;font-size:12px;border-radius:10px}
 </style>
+<script>
+window.addEventListener('load',function(){
+setTimeout(function(){
+const teks=[
+'> Halo semuanya, kenalin nama aku YorrOllivia.',
+'> Umur aku 18 tahun dan aku tinggal di Jakarta Pusat.',
+'> Selamat datang di Web Yorr Official, tempat kecil yang aku buat sendiri dari nol.',
+'',
+'> Aku suka banget buat-buat program dan script bot.',
+'> Awalnya cuma penasaran, kok bisa sih bot bales chat sendiri, jalanin perintah, sampe bantu orang jualan?',
+'> Dari rasa penasaran itu aku mulai belajar pelan-pelan, nyoba, error, benerin lagi, error lagi, sampe akhirnya bisa.',
+'> Dulu satu error kecil aja bisa bikin aku stuck berjam-jam, sekarang error itu justru jadi petunjuk buat benerinnya.',
+'',
+'> Buat aku, ngoding itu seru karena dari tulisan doang bisa jadi sesuatu yang beneran kepake.',
+'> Satu baris kode bisa jadi menu, satu perintah bisa jadi fitur, dan satu script bisa bantu banyak orang.',
+'> Aku suka bikin script bot, panel, sama web-web kecil kayak yang lagi kamu buka sekarang ini.',
+'> Setiap project yang aku buat selalu aku coba sendiri dulu, aku utak-atik sampe bener-bener jalan.',
+'',
+'> Di sini aku juga nyediain panel buat kamu yang mau jalanin script bot tanpa ribet.',
+'> Panelnya aku buat biar ringan, gampang dipake, dan cocok buat script yang berat sekalipun.',
+'> Kalo kamu baru mulai belajar bot, tenang aja, semua orang juga mulai dari ga bisa apa-apa.',
+'> Yang penting berani nyoba dulu, jangan takut error, karena dari error itu kita belajar.',
+'',
+'> Mimpi aku sederhana, pengen terus berkembang dan bikin karya yang makin bagus dari hari ke hari.',
+'> Web ini bukan cuma buat perkenalan, tapi juga bukti kalo aku beneran serius di dunia ini.',
+'> Makasih ya udah mampir dan baca sampe sejauh ini ke Web Yorr Official.',
+'> Jangan lupa scroll ke bawah, di bawah ada panel-panel yang bisa kamu liat-liat dulu.'
+];
+const calon=[...document.querySelectorAll('div,p,pre,section')].filter(e=>e.textContent.includes('Halo semuanya')&&e.textContent.includes('Makasih'));
+calon.sort((a,b)=>a.textContent.length-b.textContent.length);
+if(!calon[0])return;
+const baru=calon[0].cloneNode(false);
+baru.innerHTML=teks.map(t=>t===''?'&nbsp;':t).join('<br>');
+baru.style.whiteSpace='pre-wrap';
+calon[0].replaceWith(baru);
+},300);
+});
+</script>
 </body>
 </html>
