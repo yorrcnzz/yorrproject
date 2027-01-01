@@ -253,5 +253,13 @@ return '<div class="produk"><h3>•'+p[0]+'•</h3><pre>'+detail+'</pre><a href=
 }).join('');
 document.querySelector('main').appendChild(sec);
 </script>
+<style>
+#panelPromo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#panelPromo h2,#panelPromo .sub{grid-column:1/-1}
+.produk{margin-bottom:0;padding:14px 12px;border-radius:16px}
+.produk h3{font-size:15px}
+.produk pre{font-size:11px;line-height:1.7;margin:10px 0 12px;word-break:break-word}
+.produk a{padding:11px 4px;font-size:12px;border-radius:10px}
+</style>
 </body>
 </html>
