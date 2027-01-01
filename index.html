@@ -565,47 +565,8 @@ input.addEventListener('keydown',function(e){if(e.key==='Enter')cari();});
 })();
 </script>
 <script>
-(function(){
-const inputLama=document.getElementById('ytInput');
-const btnLama=document.getElementById('ytBtn');
-const input=inputLama.cloneNode(true);
-const btn=btnLama.cloneNode(true);
-inputLama.replaceWith(input);
-btnLama.replaceWith(btn);
-const hasil=document.getElementById('ytHasil');
-const status=document.getElementById('ytStatus');
-const player=document.getElementById('ytPlayer');
-status.textContent='';
-
-function tampil(daftar){
-status.textContent='';
-hasil.innerHTML=daftar.map(x=>'<div class="ytItem" data-id="'+x.id+'"><img src="https://i.ytimg.com/vi/'+x.id+'/mqdefault.jpg"><p>'+x.judul+'</p></div>').join('');
-hasil.querySelectorAll('.ytItem').forEach(function(el){
-el.addEventListener('click',function(){
-try{musik.pause();musikJalan=false;document.getElementById('tombolMusik').textContent='▶';}catch(e){}
-player.style.display='block';
-player.innerHTML='<iframe src="https://www.youtube.com/embed/'+el.dataset.id+'?autoplay=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-player.scrollIntoView({behavior:'smooth',block:'center'});
-});
-});
-}
-
-function ambil(url){
-return Promise.race([
-fetch(url).then(r=>{if(!r.ok)throw 0;return r.json();}),
-new Promise((_,tolak)=>setTimeout(()=>tolak(0),7000))
-]);
-}
-
-async function cari(){
-const q=input.value.trim();
-if(!q)return;
-status.textContent='Mencari...';
-hasil.innerHTML='';
-const e=encodeURIComponent(q);
-const tugas=[];
-['pipedapi.kavin.rocks','pipedapi.adminforge.de','api.piped.yt','pipedapi.reallyaweso.me','pipedapi-libre.kavin.rocks'].forEach(h=>{
-tugas.push(ambil('https://'+h+'/search?q='+e+'&filter=videos').then(d=>{
-const daftar=(d.items||[]).filter(x=>x.url&&x.url.includes('v
+const kotakLagu=document.getElementById('ytBox');
+if(kotakLagu)kotakLagu.remove();
+</script>
 </body>
 </html>
