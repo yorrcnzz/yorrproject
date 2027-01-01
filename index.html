@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>YorrTok</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#000;color:#fff;overflow:hidden}
+#feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+#feed::-webkit-scrollbar{display:none}
+.box{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;background:#111;overflow:hidden}
+video{width:100%;height:100%;object-fit:cover;display:block}
+.grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 28%,transparent 62%,rgba(0,0,0,.72));pointer-events:none}
+#atas{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:center;gap:26px;padding:18px;font-weight:900;text-shadow:0 2px 8px #000}
+#atas span{opacity:.65}
+#atas .aktif{opacity:1;border-bottom:3px solid #fff;padding-bottom:5px}
+#logo{position:absolute;left:16px;top:14px;font-size:20px;background:linear-gradient(180deg,#fff2a8,#ffc400,#ff7a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.info{position:absolute;left:14px;right:92px;bottom:86px;z-index:5;text-shadow:0 2px 8px #000}
+.nama{font-weight:900;font-size:18px}
+.caption{margin-top:8px;line-height:1.45;font-size:14px}
+.musik{margin-top:9px;font-size:13px}
+.aksi{position:absolute;right:12px;bottom:92px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:18px}
+.aksi button{background:none;border:none;color:#fff;font-size:34px;text-shadow:0 2px 8px #000;line-height:1}
+.aksi small{display:block;font-size:12px;font-weight:800;margin-top:3px}
+.avatar{width:50px;height:50px;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,#ffc400,#ff2e88);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;position:relative}
+.plus{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);background:#fe2c55;width:19px;height:19px;border-radius:50%;font-size:15px;line-height:18px;text-align:center}
+.disc{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,#222 20% 62%,#000 64%);border:3px solid #333;animation:putar 3s linear infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
+.hati{position:absolute;font-size:92px;transform:translate(-50%,-50%) scale(.4);opacity:0;pointer-events:none;z-index:8}
+.hati.muncul{animation:hati .75s ease forwards}
+@keyframes hati{25%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(-8deg)}100%{opacity:0;transform:translate(-50%,-85%) scale(1)}}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#000;border-top:1px solid #222;display:flex;justify-content:space-around;align-items:center;padding:9px 4px calc(9px + env(safe-area-inset-bottom));font-weight:700}
+#nav button{background:none;border:none;color:#fff;font-size:23px;line-height:1}
+#nav small{display:block;font-size:11px;margin-top:3px}
+#uploadBtn{position:relative;width:48px;height:34px}
+#uploadBtn:before,#uploadBtn:after{content:"";position:absolute;inset:0;border-radius:10px}
+#uploadBtn:before{background:#25f4ee;transform:translateX(-5px)}
+#uploadBtn:after{background:#fe2c55;transform:translateX(5px)}
+#uploadBtn span{position:relative;z-index:2;background:#fff;color:#000;display:flex;height:100%;align-items:center;justify-content:center;border-radius:10px;font-size:25px;font-weight:900}
+#profil{position:fixed;inset:0;background:#000;z-index:30;display:none;flex-direction:column;align-items:center;padding:54px 22px;text-align:center}
+#profil .avatar{width:104px;height:104px;font-size:44px;border:none}
+#profil h2{margin-top:16px}
+.stat{display:flex;gap:38px;margin-top:24px}
+.stat b{font-size:19px;display:block}
+.stat span{color:#aaa;font-size:13px}
+.tutup{margin-top:30px;padding:13px 34px;border:none;border-radius:12px;background:#fe2c55;color:#fff;font-weight:900}
+</style>
+</head>
+<body>
+<div id="feed"></div>
+<div id="atas"><div id="logo">YorrTok</div><span>Mengikuti</span><span class="aktif">Untuk Anda</span></div>
+<nav id="nav">
+<button>⌂<small>Beranda</small></button>
+<button>⌕<small>Temukan</small></button>
+<button id="uploadBtn"><span>+</span></button>
+<button>▣<small>Kotak Masuk</small></button>
+<button id="profilBtn">●<small>Profil</small></button>
+</nav>
+<input type="file" id="file" accept="video/*" hidden>
+<div id="profil">
+<div class="avatar">Y</div>
+<h2>@yorrofficial</h2>
+<p style="color:#aaa;margin-top:6px">Panel - Nokos - Sewa Bot</p>
+<div class="stat">
+<div><b>128</b><span>Mengikuti</span></div>
+<div><b>12,4rb</b><span>Pengikut</span></div>
+<div><b>98,1rb</b><span>Suka</span></div>
+</div>
+<button class="tutup" id="tutupProfil">Kembali</button>
+</div>
+<script>
+const feed=document.getElementById('feed');
+const data=[
+{user:'@yorrofficial',huruf:'Y',caption:'Selamat datang di YorrTok. Scroll ke atas buat video berikutnya #yorrtok #fyp',musik:'suara asli - Yorr Official',like:'12,4rb',komen:'842',share:'1.203',src:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4'},
+{user:'@yorrofficial',huruf:'Y',caption:'Video kedua nih. Ketuk dua kali buat like #fyp',musik:'lagu viral - YorrTok',like:'8.921',komen:'431',share:'876',src:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4'},
+{user:'@yorrofficial',huruf:'Y',caption:'Yang ini jangan di-skip dulu #yorrofficial',musik:'suara asli - Yorr Official',like:'21,7rb',komen:'1.204',share:'3.540',src:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4'},
+{user:'@yorrofficial',huruf:'Y',caption:'Scroll terus, masih ada lagi di bawah #fyp #viral',musik:'audio trending',like:'5.612',komen:'298',share:'640',src:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4'},
+{user:'@yorrofficial',huruf:'Y',caption:'Video terakhir contohnya. Sekarang coba upload video kamu sendiri pake tombol + di bawah',musik:'suara asli - Yorr Official',like:'17,3rb',komen:'965',share:'2.118',src:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4'}
+];
+function buatVideo(d,diAtas){
+const box=document.createElement('section');
+box.className='box';
+box.innerHTML=
+'<video src="'+d.src+'" loop playsinline muted></video>'+
+'<div class="grad"></div>'+
+'<div class="info"><div class="nama">'+d.user+'</div>'+
+'<div class="caption">'+d.caption+'</div>'+
+'<div class="musik">♪ '+d.musik+'</div></div>'+
+'<div class="aksi">'+
+'<div class="avatar">'+d.huruf+'<div class="plus">+</div></div>'+
+'<button class="likeBtn">♡<small>'+d.like+'</small></button>'+
+'<button>💬<small>'+d.komen+'</small></button>'+
+'<button>↗<small>'+d.share+'</small></button>'+
+'<div class="disc"></div></div>';
+const vid=box.querySelector('video');
+let terakhir=0;
+box.addEventListener('click',function(e){
+if(e.target.closest('button')||e.target.closest('.avatar'))return;
+const sekarang=Date.now();
+if(sekarang-terakhir<320){
+const hati=document.createElement('div');
+hati.className='hati muncul';hati.textContent='❤️';
+hati.style.left=e.clientX+'px';hati.style.top=e.clientY+'px';
+box.appendChild(hati);
+setTimeout(function(){hati.remove()},800);
+const btn=box.querySelector('.likeBtn');
+btn.firstChild.textContent='❤️';
+}else{
+setTimeout(function(){
+if(Date.now()-terakhir>=320){
+if(vid.paused)vid.play();else vid.pause();
+}
+},330);
+}
+terakhir=sekarang;
+});
+box.querySelector('.likeBtn').onclick=function(){
+this.firstChild.textContent=this.firstChild.textContent==='❤️'?'♡':'❤️';
+};
+if(diAtas)feed.prepend(box);else feed.appendChild(box);
+amati(box);
+return box;
+}
+const pengamat=new IntersectionObserver(function(entries){
+entries.forEach(function(en){
+const vid=en.target.querySelector('video');
+if(en.intersectionRatio>0.65){vid.muted=false;vid.play().catch(function(){vid.muted=true;vid.play();});}
+else{vid.pause();}
+});
+},{threshold:[0.65]});
+function amati(box){pengamat.observe(box);}
+data.forEach(function(d){buatVideo(d,false);});
+
+document.getElementById('uploadBtn').onclick=function(){
+document.getElementById('file').click();
+};
+document.getElementById('file').onchange=function(e){
+const f=e.target.files[0];
+if(!f)return;
+const url=URL.createObjectURL(f);
+buatVideo({user:'@yorrofficial',huruf:'Y',caption:'Video upload-an kamu sendiri',musik:'suara asli - kamu',like:'0',komen:'0',share:'0',src:url},true);
+feed.scrollTo({top:0,behavior:'smooth'});
+};
+document.getElementById('profilBtn').onclick=function(){
+document.getElementById('profil').style.display='flex';
+};
+document.getElementById('tutupProfil').onclick=function(){
+document.getElementById('profil').style.display='none';
+};
+</script>
+</body>
+</html>
