@@ -380,5 +380,67 @@ e.stopPropagation();
 if(musikJalan){matikanMusik()}else{nyalakanMusik()}
 });
 </script>
+<style>
+#ytBox{margin-top:34px;text-align:left}
+#ytBox h2{text-align:center;font-size:26px;letter-spacing:2px}
+#ytBox h2 span{color:#ff0033}
+#ytBox .sub{text-align:center;color:#ccc;margin:10px 0 18px;font-size:14px}
+#ytCari{display:flex;gap:8px}
+#ytInput{flex:1;min-width:0;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.65);color:#fff;font-size:15px;outline:none}
+#ytBtn{padding:14px 18px;border:0;border-radius:12px;background:#ff0033;color:#fff;font-weight:900}
+#ytHasil{margin-top:16px}
+.ytItem{display:flex;gap:12px;align-items:center;background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:10px;margin-bottom:12px}
+.ytItem img{width:110px;height:62px;object-fit:cover;border-radius:10px;flex:none}
+.ytItem p{font-size:13px;line-height:1.5;color:#eee}
+.ytItem:active{transform:scale(.98)}
+#ytPlayer{margin-top:16px;display:none}
+#ytPlayer iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px}
+#ytStatus{text-align:center;color:#ffc400;margin-top:14px;font-size:14px}
+</style>
+<script>
+const ytSec=document.createElement('section');
+ytSec.id='ytBox';
+ytSec.innerHTML='<h2>CARI <span>LAGU</span></h2><p class="sub">Ketik judul lagu, pencet hasilnya, langsung bunyi di sini.</p>'+
+'<div id="ytCari"><input id="ytInput" placeholder="Cari lagu..."><button id="ytBtn">CARI</button></div>'+
+'<div id="ytStatus"></div><div id="ytPlayer"></div><div id="ytHasil"></div>';
+document.querySelector('main').appendChild(ytSec);
+
+const ytInput=document.getElementById('ytInput');
+const ytHasil=document.getElementById('ytHasil');
+const ytStatus=document.getElementById('ytStatus');
+const ytPlayer=document.getElementById('ytPlayer');
+
+async function cariLagu(){
+const q=ytInput.value.trim();
+if(!q)return;
+ytStatus.textContent='Lagi nyari "'+q+'" ...';
+ytHasil.innerHTML='';
+try{
+const r=await fetch('https://yt.lemnoslife.com/noKey/search?part=snippet&type=video&q='+encodeURIComponent(q));
+const data=await r.json();
+const items=(data.items||[]).filter(x=>x.id&&x.id.videoId);
+if(!items.length){ytStatus.textContent='Ga ketemu, coba judul lain.';return;}
+ytStatus.textContent='';
+ytHasil.innerHTML=items.map(x=>{
+const id=x.id.videoId;
+const judul=x.snippet.title;
+const gambar=x.snippet.thumbnails.medium.url;
+return '<div class="ytItem" data-id="'+id+'"><img src="'+gambar+'"><p>'+judul+'</p></div>';
+}).join('');
+document.querySelectorAll('.ytItem').forEach(function(el){
+el.addEventListener('click',function(){
+try{musik.pause();musikJalan=false;document.getElementById('tombolMusik').textContent='▶';}catch(e){}
+ytPlayer.style.display='block';
+ytPlayer.innerHTML='<iframe src="https://www.youtube.com/embed/'+el.dataset.id+'?autoplay=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+ytPlayer.scrollIntoView({behavior:'smooth',block:'center'});
+});
+});
+}catch(e){
+ytStatus.textContent='Pencariannya lagi gangguan, coba lagi bentar.';
+}
+}
+document.getElementById('ytBtn').addEventListener('click',cariLagu);
+ytInput.addEventListener('keydown',function(e){if(e.key==='Enter')cariLagu();});
+</script>
 </body>
 </html>
