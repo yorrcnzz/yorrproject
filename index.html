@@ -299,5 +299,27 @@ calon[0].replaceWith(baru);
 },300);
 });
 </script>
+<style>
+.produk{position:relative;overflow:hidden;opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(24px);transition:opacity .7s ease,clip-path .9s ease,transform .7s ease}
+.produk.muncul{opacity:1;clip-path:inset(0 0 0 0);transform:translateY(0)}
+.produk::after{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:#ffc400;box-shadow:0 0 18px #ffc400,0 0 40px rgba(255,196,0,.7);opacity:0;pointer-events:none}
+.produk.muncul::after{animation:scanKotak .9s ease forwards}
+@keyframes scanKotak{0%{top:0;opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
+</style>
+<script>
+const kotakPanel=document.querySelectorAll('.produk');
+const pengamat=new IntersectionObserver(function(isi){
+isi.forEach(function(x){
+if(x.isIntersecting){
+const urutan=[...kotakPanel].indexOf(x.target);
+x.target.style.transitionDelay=(urutan%2)*0.22+'s';
+x.target.style.setProperty('--d',(urutan%2)*0.22+'s');
+setTimeout(function(){x.target.classList.add('muncul')},(urutan%2)*220);
+pengamat.unobserve(x.target);
+}
+});
+},{threshold:0.12});
+kotakPanel.forEach(k=>pengamat.observe(k));
+</script>
 </body>
 </html>
