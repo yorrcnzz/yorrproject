@@ -696,5 +696,80 @@ pp.onclick=()=>{
   pp.textContent=playing?'⏸':'▶';
 };
 </script>
+<script>
+(function(){
+  var lama=document.getElementById('tombolMusik');
+  if(lama)lama.style.display='none';
+  try{musik.pause();}catch(e){}
+  var pl=document.getElementById('playlist');
+  if(pl)pl.style.display='none';
+  document.querySelectorAll('button').forEach(function(b){
+    if(b.textContent.indexOf('Play / Pause')>-1)b.style.display='none';
+  });
+
+  var lagu=[
+    {t:"Gata Only Slowend",yt:"nkjEQ5QORuE"},
+    {t:"Creep",yt:"XFkzRNyygfk"},
+    {t:"Antara Benci Dan Rindu",yt:"Z3JwYUBj6Zk"},
+    {t:"Yorr Music Special",yt:"EEiW9IDuVJ4"},
+    {t:"Mary On A Cross",yt:"NmxFxBiCrL4"},
+    {t:"Canon",yt:"XZgiNnGB8m4"},
+    {t:"Anatha ザイ",yt:"RAk86V7kgIU"},
+    {t:"Monolog",mp3:"https://files.catbox.moe/0luf3e.mp3"}
+  ];
+  var menu=document.getElementById('musicMenu');
+  var list=document.getElementById('musicList');
+  var btn=document.getElementById('musicBtn');
+  var pp=document.getElementById('playPauseBtn');
+  var mp3=document.getElementById('mp3Player');
+  var div=document.createElement('div');
+  div.id='ytMusikBaru'; div.style.display='none';
+  document.body.appendChild(div);
+
+  var yt=null,cur=-1,jalan=false;
+  var cek=setInterval(function(){
+    if(window.YT&&YT.Player){
+      clearInterval(cek);
+      yt=new YT.Player('ytMusikBaru',{height:'0',width:'0'});
+    }
+  },300);
+
+  function main(i){
+    cur=i; jalan=true; pp.textContent='⏸';
+    list.querySelectorAll('.songBtn').forEach(function(b,j){
+      b.classList.toggle('active',j===i);
+    });
+    if(lagu[i].mp3){
+      if(yt&&yt.pauseVideo)yt.pauseVideo();
+      mp3.src=lagu[i].mp3; mp3.play();
+    }else{
+      mp3.pause();
+      if(yt&&yt.loadVideoById)yt.loadVideoById(lagu[i].yt);
+    }
+  }
+  list.innerHTML='';
+  lagu.forEach(function(s,i){
+    var b=document.createElement('button');
+    b.className='songBtn';
+    b.textContent=(i+1)+'. '+s.t;
+    b.onclick=function(){main(i);};
+    list.appendChild(b);
+  });
+  btn.onclick=function(){
+    menu.style.display=menu.style.display==='block'?'none':'block';
+  };
+  pp.onclick=function(){
+    if(cur===-1)return main(0);
+    if(lagu[cur].mp3){
+      mp3.paused?mp3.play():mp3.pause();
+      jalan=!mp3.paused;
+    }else if(yt){
+      jalan?yt.pauseVideo():yt.playVideo();
+      jalan=!jalan;
+    }
+    pp.textContent=jalan?'⏸':'▶';
+  };
+})();
+</script>
 </body>
 </html>
