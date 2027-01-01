@@ -335,5 +335,16 @@ window.addEventListener('touchmove',cekKotak,{passive:true});
 setInterval(cekKotak,400);
 cekKotak();
 </script>
+<script>
+setInterval(function(){
+document.querySelectorAll('.produk').forEach(function(k){
+const posisi=k.getBoundingClientRect();
+if(posisi.top>window.innerHeight-20){
+k.style.transitionDelay='0s';
+k.classList.remove('muncul');
+}
+});
+},200);
+</script>
 </body>
 </html>
