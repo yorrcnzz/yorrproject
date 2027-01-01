@@ -176,5 +176,20 @@ body{background:url('latar.jpg') center/cover fixed no-repeat #000 !important}
 <video id="latarVideo" autoplay muted loop playsinline>
 <source src="https://files.catbox.moe/rn09rk.mp4" type="video/mp4">
 </video>
+<style>
+body{background:transparent !important}
+#latarVideo{z-index:0 !important;opacity:1 !important}
+main{z-index:2 !important}
+</style>
+<script>
+const v=document.getElementById('latarVideo');
+v.src='https://files.catbox.moe/rn09rk.mp4';
+v.muted=true;
+v.loop=true;
+v.playsInline=true;
+v.load();
+v.play().catch(function(){});
+document.addEventListener('touchstart',function(){v.play();},{once:true});
+</script>
 </body>
 </html>
