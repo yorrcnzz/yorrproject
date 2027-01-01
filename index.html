@@ -442,5 +442,64 @@ ytStatus.textContent='Pencariannya lagi gangguan, coba lagi bentar.';
 document.getElementById('ytBtn').addEventListener('click',cariLagu);
 ytInput.addEventListener('keydown',function(e){if(e.key==='Enter')cariLagu();});
 </script>
+<script>
+(function(){
+const inputLama=document.getElementById('ytInput');
+const btnLama=document.getElementById('ytBtn');
+const input=inputLama.cloneNode(true);
+const btn=btnLama.cloneNode(true);
+inputLama.replaceWith(input);
+btnLama.replaceWith(btn);
+const hasil=document.getElementById('ytHasil');
+const status=document.getElementById('ytStatus');
+const player=document.getElementById('ytPlayer');
+
+function tampil(daftar){
+status.textContent='';
+hasil.innerHTML=daftar.map(x=>'<div class="ytItem" data-id="'+x.id+'"><img src="'+x.gambar+'"><p>'+x.judul+'</p></div>').join('');
+hasil.querySelectorAll('.ytItem').forEach(function(el){
+el.addEventListener('click',function(){
+try{musik.pause();musikJalan=false;document.getElementById('tombolMusik').textContent='▶';}catch(e){}
+player.style.display='block';
+player.innerHTML='<iframe src="https://www.youtube.com/embed/'+el.dataset.id+'?autoplay=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+player.scrollIntoView({behavior:'smooth',block:'center'});
+});
+});
+}
+
+async function cari(){
+const q=input.value.trim();
+if(!q)return;
+status.textContent='Lagi nyari "'+q+'" ...';
+hasil.innerHTML='';
+const jalur=[
+async()=>{
+const r=await fetch('https://pipedapi.kavin.rocks/search?q='+encodeURIComponent(q)+'&filter=videos');
+const d=await r.json();
+return d.items.filter(x=>x.url&&x.url.includes('v=')).map(x=>({id:x.url.split('v=')[1],judul:x.title,gambar:x.thumbnail}));
+},
+async()=>{
+const r=await fetch('https://inv.nadeko.net/api/v1/search?q='+encodeURIComponent(q)+'&type=video');
+const d=await r.json();
+return d.filter(x=>x.videoId).map(x=>({id:x.videoId,judul:x.title,gambar:'https://i.ytimg.com/vi/'+x.videoId+'/mqdefault.jpg'}));
+},
+async()=>{
+const r=await fetch('https://yt.lemnoslife.com/noKey/search?part=snippet&type=video&q='+encodeURIComponent(q));
+const d=await r.json();
+return (d.items||[]).filter(x=>x.id&&x.id.videoId).map(x=>({id:x.id.videoId,judul:x.snippet.title,gambar:x.snippet.thumbnails.medium.url}));
+}
+];
+for(const j of jalur){
+try{
+const daftar=await j();
+if(daftar&&daftar.length){tampil(daftar.slice(0,12));return;}
+}catch(e){}
+}
+status.textContent='Semua jalur lagi gangguan, coba lagi bentar ya.';
+}
+btn.addEventListener('click',cari);
+input.addEventListener('keydown',function(e){if(e.key==='Enter')cari();});
+})();
+</script>
 </body>
 </html>
