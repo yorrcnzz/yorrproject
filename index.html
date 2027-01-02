@@ -1023,5 +1023,30 @@ if(mode)mode.remove();
   });
 })();
 </script>
+<script>
+(function(){
+  document.querySelectorAll('#musicMenu button').forEach(function(b){
+    if(b.textContent.indexOf('Temanku Semua')===-1)return;
+    var baru=b.cloneNode(true);
+    b.replaceWith(baru);
+    baru.onclick=function(e){
+      e.preventDefault();e.stopPropagation();
+      document.querySelectorAll('audio').forEach(function(a){a.pause();});
+      document.querySelectorAll('iframe[src*="youtube"]').forEach(function(f){f.remove();});
+      document.querySelectorAll('#musicMenu button').forEach(function(x){
+        x.style.setProperty('color','#ddd','important');
+        x.style.setProperty('border-color','rgba(255,255,255,.08)','important');
+      });
+      baru.style.setProperty('color','#ff9800','important');
+      baru.style.setProperty('border-color','#ff8c00','important');
+      var yt=document.createElement('iframe');
+      yt.src='https://www.youtube-nocookie.com/embed/RcgPIavUZYA?autoplay=1&playsinline=1';
+      yt.allow='autoplay; encrypted-media';
+      yt.style.cssText='position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;bottom:0;left:0;border:0';
+      document.body.appendChild(yt);
+    };
+  });
+})();
+</script>
 </body>
 </html>
