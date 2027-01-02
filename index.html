@@ -891,5 +891,45 @@ if(mode)mode.remove();
   };
 })();
 </script>
+<script>
+(function(){
+  var lama=document.getElementById('yorrEye'); if(lama)lama.remove();
+  var lama2=document.getElementById('yorrName'); if(lama2)lama2.remove();
+
+  var mata=document.createElement('button');
+  mata.id='yorrEye';
+  mata.style.cssText='position:fixed;top:70px;right:16px;z-index:99999;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,196,0,.8);background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0';
+  document.body.appendChild(mata);
+
+  var nama=document.createElement('div');
+  nama.id='yorrName';
+  nama.textContent='YORR OFFICIAL';
+  nama.style.cssText='display:none;position:fixed;inset:0;z-index:99998;align-items:center;justify-content:center;pointer-events:none;font-size:28px;font-weight:900;letter-spacing:6px;text-align:center;color:rgba(255,255,255,.35);text-shadow:0 0 20px rgba(255,196,0,.35)';
+  document.body.appendChild(nama);
+
+  var buka='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffc400" stroke-width="1.6"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var tutup='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffc400" stroke-width="1.6"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/><line x1="4" y1="20" x2="20" y2="4"/></svg>';
+  mata.innerHTML=buka;
+
+  var kosong=false,simpan=[];
+  mata.onclick=function(){
+    kosong=!kosong;
+    mata.innerHTML=kosong?tutup:buka;
+    nama.style.display=kosong?'flex':'none';
+    if(kosong){
+      simpan=[];
+      Array.prototype.forEach.call(document.body.children,function(el){
+        if(['yorrEye','yorrName','musicBtn','musicMenu'].indexOf(el.id)>-1)return;
+        if(el.tagName==='SCRIPT'||el.tagName==='STYLE')return;
+        simpan.push({el:el,d:el.style.display});
+        el.style.display='none';
+      });
+    }else{
+      simpan.forEach(function(x){x.el.style.display=x.d;});
+      simpan=[];
+    }
+  };
+})();
+</script>
 </body>
 </html>
