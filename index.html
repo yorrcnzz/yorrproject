@@ -992,5 +992,21 @@ if(mode)mode.remove();
   });
 })();
 </script>
+<script>
+(function(){
+  var nomor={'Golden Brown':'9. Golden Brown','Konservatif':'10. Konservatif','Temanku Semua Pada Jahat Tante':'11. Temanku Semua Pada Jahat Tante'};
+  document.querySelectorAll('#musicMenu button').forEach(function(b){
+    for(var judul in nomor){
+      if(b.textContent.indexOf(judul)>-1 && b.textContent.indexOf('.')===-1 || b.textContent.trim()==='🎵 '+judul){
+        b.textContent=nomor[judul];
+        b.style.background='rgba(255,255,255,.06)';
+        b.style.border='1px solid rgba(255,255,255,.08)';
+        b.style.fontFamily='monospace';
+        b.style.color='#ddd';
+      }
+    }
+  });
+})();
+</script>
 </body>
 </html>
