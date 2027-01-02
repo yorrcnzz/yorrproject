@@ -1008,5 +1008,20 @@ if(mode)mode.remove();
   });
 })();
 </script>
+<script>
+(function(){
+  var semua=document.querySelectorAll('#musicMenu button');
+  semua.forEach(function(b){
+    b.addEventListener('click',function(){
+      semua.forEach(function(x){
+        x.style.setProperty('color','#ddd','important');
+        x.style.setProperty('border-color','rgba(255,255,255,.08)','important');
+      });
+      b.style.setProperty('color','#ff9800','important');
+      b.style.setProperty('border-color','#ff8c00','important');
+    });
+  });
+})();
+</script>
 </body>
 </html>
