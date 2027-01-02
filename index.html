@@ -818,6 +818,7 @@ tmu.onclick=async()=>{
  d.forEach(s=>{
   let b=document.createElement("button");
   b.textContent=(musicList.children.length+1)+". "+s.title;
+b.className='songBtn';
   b.onclick=()=>{
    try{player.pauseVideo()}catch(e){}
    mp3Player.src=s.url;
