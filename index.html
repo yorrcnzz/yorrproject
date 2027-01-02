@@ -855,5 +855,41 @@ if(mata)mata.remove();
 var mode=document.getElementById('modeYorr');
 if(mode)mode.remove();
 </script>
+<script>
+(function(){
+  var lama=document.getElementById('yorrEye');
+  if(!lama)return;
+  var mata=lama.cloneNode(false);
+  lama.replaceWith(mata);
+
+  var mataBuka='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffc400" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var mataTutup='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffc400" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-2.9 3.7M6.6 6.9C3.9 8.8 2 12 2 12s3.5 7 10 7c1.5 0 2.9-.4 4.1-1"/></svg>';
+
+  mata.innerHTML=mataBuka;
+  mata.style.display='flex';
+  mata.style.alignItems='center';
+  mata.style.justifyContent='center';
+
+  var kosong=false,simpan=[];
+  var nama=document.getElementById('yorrName');
+  mata.onclick=function(){
+    kosong=!kosong;
+    mata.innerHTML=kosong?mataTutup:mataBuka;
+    nama.style.display=kosong?'flex':'none';
+    if(kosong){
+      simpan=[];
+      Array.prototype.forEach.call(document.body.children,function(el){
+        if(['yorrEye','yorrName','musicBtn','musicMenu'].indexOf(el.id)>-1)return;
+        if(el.tagName==='SCRIPT'||el.tagName==='STYLE')return;
+        simpan.push({el:el,d:el.style.display});
+        el.style.display='none';
+      });
+    }else{
+      simpan.forEach(function(x){x.el.style.display=x.d;});
+      simpan=[];
+    }
+  };
+})();
+</script>
 </body>
 </html>
