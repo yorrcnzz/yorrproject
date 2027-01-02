@@ -33,12 +33,14 @@ footer{margin-top:30px;color:#777;font-size:13px}
 <div class="kecil">★ SELAMAT DATANG ★</div>
 <h1>WELCOME TO<br>WEB <span>YORR OFFICIAL</span></h1>
 <div class="garis"></div>
+
 <div class="kartu">
 <div><span>Nama</span><b>YorrOllivia</b></div>
 <div><span>Umur</span><b>18 Tahun</b></div>
 <div><span>Kota</span><b>Jakarta Pusat</b></div>
 <div><span>Status</span><b>Online</b></div>
 </div>
+
 <div class="terminal">
 <div class="bar">
 <div class="titik" style="background:#ff5f57"></div>
@@ -48,14 +50,22 @@ footer{margin-top:30px;color:#777;font-size:13px}
 </div>
 <div id="ketik"><span id="teks"></span><span class="kursor"></span></div>
 </div>
+
 <footer>© Yorr Official</footer>
 </main>
+
 <script>
 const cv=document.getElementById('bintang'),ctx=cv.getContext('2d');
 let bintang=[];
 function ukuran(){
 cv.width=innerWidth;cv.height=innerHeight;
-bintang=Array.from({length:180},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.8+.3,kedip:Math.random()*Math.PI*2,cepat:.008+Math.random()*.025}));
+bintang=Array.from({length:180},()=>({
+x:Math.random()*cv.width,
+y:Math.random()*cv.height,
+r:Math.random()*1.8+.3,
+kedip:Math.random()*Math.PI*2,
+cepat:.008+Math.random()*.025
+}));
 }
 ukuran();addEventListener('resize',ukuran);
 function gambarBintang(){
@@ -63,13 +73,16 @@ ctx.clearRect(0,0,cv.width,cv.height);
 bintang.forEach(b=>{
 b.kedip+=b.cepat;
 const terang=.35+Math.abs(Math.sin(b.kedip))*.65;
-ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);
+ctx.beginPath();
+ctx.arc(b.x,b.y,b.r,0,Math.PI*2);
 ctx.fillStyle='rgba(255,255,255,'+terang+')';
-ctx.shadowBlur=8;ctx.shadowColor='#fff';ctx.fill();
+ctx.shadowBlur=8;ctx.shadowColor='#fff';
+ctx.fill();
 });
 requestAnimationFrame(gambarBintang);
 }
 gambarBintang();
+
 const isi=
 "> Halo semuanya, kenalin nama aku YorrOllivia.\n"+
 "> Umur aku 18 tahun dan aku tinggal di Jakarta Pusat.\n\n"+
@@ -80,11 +93,13 @@ const isi=
 "> Aku suka bikin script bot, panel, sama web-web kecil kayak yang lagi kamu buka sekarang ini.\n\n"+
 "> Web ini aku buat sendiri buat perkenalan.\n"+
 "> Makasih ya udah mampir ke Web Yorr Official.";
+
 const teks=document.getElementById('teks');
 let i=0;
 function ketik(){
 if(i<isi.length){
-teks.textContent+=isi[i];i++;
+teks.textContent+=isi[i];
+i++;
 let jeda=28;
 if(isi[i-1]==='\n')jeda=260;
 if(isi[i-1]==='.')jeda=180;
@@ -92,76 +107,4 @@ setTimeout(ketik,jeda);
 }
 }
 setTimeout(ketik,700);
-</script>
-<style>
-.planet{position:fixed;z-index:1;border-radius:50%;pointer-events:none;animation:melayang 7s ease-in-out infinite}
-@keyframes melayang{50%{transform:translateY(-16px)}}
-.planet1{width:130px;height:130px;top:70px;right:-38px;background:radial-gradient(circle at 32% 30%,#ffd9a0,#ff8a3d 45%,#8a3b12 78%,#2a1005);box-shadow:0 0 55px rgba(255,138,61,.45);opacity:.9}
-.planet2{width:76px;height:76px;top:340px;left:-24px;background:radial-gradient(circle at 32% 30%,#bdefff,#3da9fc 48%,#174a8b 80%,#061a33);box-shadow:0 0 42px rgba(61,169,252,.5);animation-delay:1.4s;opacity:.9}
-.planet3{width:52px;height:52px;bottom:150px;right:22px;background:radial-gradient(circle at 32% 30%,#ffc2dd,#ff5da2 50%,#8b174a 82%,#2b0617);box-shadow:0 0 34px rgba(255,93,162,.45);animation-delay:2.6s;opacity:.85}
-.saturnus{width:92px;height:92px;bottom:70px;left:18px;background:radial-gradient(circle at 32% 30%,#fff3c4,#e8c476 48%,#9a742f 80%,#332408);box-shadow:0 0 44px rgba(232,196,118,.4);animation-delay:.8s;opacity:.9}
-.saturnus:after{content:"";position:absolute;left:50%;top:50%;width:168px;height:42px;border:7px solid rgba(255,226,160,.75);border-radius:50%;transform:translate(-50%,-50%) rotate(-16deg)}
-.bulan{width:34px;height:34px;top:190px;left:34px;background:radial-gradient(circle at 35% 32%,#fff,#cfcfcf 52%,#777 82%,#333);box-shadow:0 0 26px rgba(255,255,255,.55);animation-delay:3.4s;opacity:.9}
-</style>
-<div class="planet planet1"></div>
-<div class="planet planet2"></div>
-<div class="planet planet3"></div>
-<div class="planet saturnus"></div>
-<div class="planet bulan"></div>
-<style>
-.planet{overflow:visible}
-.planet:before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset -28px -18px 38px rgba(0,0,0,.88),inset 10px 10px 24px rgba(255,255,255,.28)}
-.planet1{background:radial-gradient(circle at 62% 58%,rgba(90,35,10,.55) 0 7%,transparent 8%),radial-gradient(circle at 38% 72%,rgba(90,35,10,.5) 0 5%,transparent 6%),radial-gradient(circle at 72% 30%,rgba(255,220,180,.5) 0 6%,transparent 7%),radial-gradient(circle at 30% 42%,rgba(120,45,15,.45) 0 9%,transparent 10%),radial-gradient(circle at 34% 28%,#ffcf9e,#e8734a 42%,#a63d1c 72%,#381104) !important}
-.planet2{background:radial-gradient(ellipse at 36% 34%,#57c96b 0 13%,transparent 14%),radial-gradient(ellipse at 64% 58%,#3da85a 0 16%,transparent 17%),radial-gradient(ellipse at 42% 76%,#57c96b 0 10%,transparent 11%),radial-gradient(ellipse at 74% 26%,rgba(255,255,255,.85) 0 9%,transparent 10%),radial-gradient(ellipse at 26% 60%,rgba(255,255,255,.7) 0 8%,transparent 9%),radial-gradient(circle at 34% 28%,#bdefff,#2f8fe8 46%,#155a9e 76%,#041c38) !important;box-shadow:0 0 42px rgba(80,180,255,.65),0 0 90px rgba(80,180,255,.25) !important}
-.planet3{background:repeating-linear-gradient(178deg,rgba(255,255,255,.22) 0 5px,transparent 5px 11px,rgba(120,20,70,.25) 11px 16px,transparent 16px 22px),radial-gradient(circle at 34% 28%,#ffd3e8,#ff6fae 46%,#b02a68 76%,#33081e) !important}
-.saturnus{background:repeating-linear-gradient(176deg,rgba(255,255,255,.28) 0 6px,transparent 6px 12px,rgba(140,100,40,.3) 12px 18px,transparent 18px 25px),radial-gradient(circle at 34% 28%,#fff6d8,#e8c476 48%,#a67c35 78%,#332408) !important}
-.saturnus:after{border-width:11px !important;border-color:rgba(255,230,170,.55) !important;box-shadow:0 0 0 6px rgba(255,230,170,.18),0 0 0 13px rgba(255,230,170,.08)}
-.bulan{background:radial-gradient(circle at 62% 40%,rgba(0,0,0,.28) 0 11%,transparent 12%),radial-gradient(circle at 36% 66%,rgba(0,0,0,.24) 0 9%,transparent 10%),radial-gradient(circle at 74% 72%,rgba(0,0,0,.2) 0 7%,transparent 8%),radial-gradient(circle at 35% 30%,#ffffff,#d9d9d9 50%,#8a8a8a 80%,#2e2e2e) !important}
-#bintang,.planet{display:none !important}
-html,body{background:#000 !important}
-#latarVideo{position:fixed;inset:0;width:100%;height:100lvh;object-fit:cover;z-index:1;filter:brightness(.85);transform:translateZ(0);will-change:transform}
-main{position:relative;z-index:2;transform:translateZ(0)}
-.kartu,.terminal{background:rgba(0,0,0,.55) !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
-html{overscroll-behavior:none}
-</style>
-<video id="latarVideo" autoplay muted loop playsinline>
-<source src="https://files.catbox.moe/rn09rk.mp4" type="video/mp4">
-</video>
-<script>
-const v=document.getElementById('latarVideo');
-v.muted=true;v.loop=true;v.playsInline=true;
-v.play().catch(function(){});
-document.addEventListener('touchstart',function(){v.play();},{once:true});
-</script>
-<style>
-#panelPromo{margin-top:26px;text-align:left;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#panelPromo h2{grid-column:1/-1;text-align:center;font-size:26px;letter-spacing:2px;text-shadow:0 0 18px rgba(255,196,0,.5)}
-#panelPromo h2 span{color:#ffc400}
-#panelPromo .sub{grid-column:1/-1;text-align:center;color:#ccc;margin:10px 0 20px;font-size:14px;line-height:1.6}
-.produk{background:rgba(0,0,0,.62);border:1px solid rgba(255,196,0,.4);border-radius:16px;padding:14px 12px}
-.produk h3{color:#ffc400;font-size:15px;letter-spacing:1px}
-.produk pre{white-space:pre-wrap;color:#eee;font-size:11px;line-height:1.7;margin:10px 0 12px;font-family:'Courier New',monospace;word-break:break-word}
-.produk a{display:block;text-align:center;background:linear-gradient(180deg,#ffd94d,#ff9d00);color:#000;font-weight:900;text-decoration:none;padding:11px 4px;border-radius:10px;font-size:12px}
-.produk a:active{transform:scale(.98)}
-</style>
-<script>
-const panelData=[
-['3GB PANEL','6.500','100%','3048 MB','5500 MB'],
-['4GB PANEL','7.500','125%','4048 MB','6548 MB'],
-['5GB PANEL','8.000','160%','5048 MB','7544 MB'],
-['6GB PANEL','9.500','180%','6048 MB','8528 MB'],
-['7GB PANEL','11.000','220%','7048 MB','10579 MB'],
-['8GB PANEL','12.500','250%','8049 MB','11700 MB'],
-['UNLI PANEL','16.500','290%','Unlimited','Unlimited']
-];
-const sec=document.createElement('section');
-sec.id='panelPromo';
-sec.innerHTML='<h2>PANEL <span>YORR OFFICIAL</span></h2>'+
-'<p class="sub">Panel Public cocok untuk run script berat.<br>Harga tinggi, kualitas lebih tinggi.</p>'+
-panelData.map(p=>{
-const detail='•'+p[0]+'•\n- produk : yorr panel public\n- ram : '+p[0].replace(' PANEL','').toLowerCase()+'\n- cpu limit : '+p[2]+'\n- ram memory : '+p[3].toLowerCase()+'\n- storage : '+p[4].toLowerCase()+'\n- harga panel : '+p[1]+'Rb';
-const link='https://wa.me/6283844183164?text='+encodeURIComponent('HALO KAK YORR AKU MAU BELI '+p[0]+'\n\n'+detail);
-return '<div class="produk"><h3>•'+p[0]+'•</h3><pre>'+detail+'</pre><a href="'+link+'">🛒 Order '+p[0]+'</a></div>';
-}).join('');
-document.querySelector('main').appendChild(sec);
 </script>
