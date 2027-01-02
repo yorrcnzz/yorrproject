@@ -811,3 +811,20 @@ tmu.onclick=async()=>{
  tms.textContent="Berhasil, udah kesebar buat semua orang";muat();
 };
 </script>
+<script>
+(async()=>{
+ let r=await fetch(SU+"/rest/v1/songs?select=*&order=created_at.asc",{headers:H});
+ let d=await r.json();
+ d.forEach(s=>{
+  let b=document.createElement("button");
+  b.textContent=(musicList.children.length+1)+". "+s.title;
+  b.onclick=()=>{
+   try{player.pauseVideo()}catch(e){}
+   mp3Player.src=s.url;
+   mp3Player.play();
+   playPauseBtn.textContent="❚❚";
+  };
+  musicList.appendChild(b);
+ });
+})();
+</script>
