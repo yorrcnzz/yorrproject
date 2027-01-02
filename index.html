@@ -793,7 +793,7 @@ try{
 </div></div>
 <script>
 const SU="https://gxgnazetugxmybqqxbdj.supabase.co",SK="sb_publishable_LhMVpoLYvlsUtQx0nZ16jQ_g3veelK6";
-const H={apikey:SK,Authorization:"Bearer "+SK};
+const H={apikey:SK};
 tmb.onclick=()=>{tmp.style.display=tmp.style.display=="none"?"block":"none";muat()};
 async function muat(){
  let r=await fetch(SU+"/rest/v1/songs?select=*&order=created_at.asc",{headers:H});
