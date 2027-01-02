@@ -380,3 +380,403 @@ e.stopPropagation();
 if(musikJalan){matikanMusik()}else{nyalakanMusik()}
 });
 </script>
+<style>
+#ytBox{margin-top:34px;text-align:left}
+#ytBox h2{text-align:center;font-size:26px;letter-spacing:2px}
+#ytBox h2 span{color:#ff0033}
+#ytBox .sub{text-align:center;color:#ccc;margin:10px 0 18px;font-size:14px}
+#ytCari{display:flex;gap:8px}
+#ytInput{flex:1;min-width:0;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.65);color:#fff;font-size:15px;outline:none}
+#ytBtn{padding:14px 18px;border:0;border-radius:12px;background:#ff0033;color:#fff;font-weight:900}
+#ytHasil{margin-top:16px}
+.ytItem{display:flex;gap:12px;align-items:center;background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:10px;margin-bottom:12px}
+.ytItem img{width:110px;height:62px;object-fit:cover;border-radius:10px;flex:none}
+.ytItem p{font-size:13px;line-height:1.5;color:#eee}
+.ytItem:active{transform:scale(.98)}
+#ytPlayer{margin-top:16px;display:none}
+#ytPlayer iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px}
+#ytStatus{text-align:center;color:#ffc400;margin-top:14px;font-size:14px}
+</style>
+<script>
+const ytSec=document.createElement('section');
+ytSec.id='ytBox';
+ytSec.innerHTML='<h2>CARI <span>LAGU</span></h2><p class="sub">Ketik judul lagu, pencet hasilnya, langsung bunyi di sini.</p>'+
+'<div id="ytCari"><input id="ytInput" placeholder="Cari lagu..."><button id="ytBtn">CARI</button></div>'+
+'<div id="ytStatus"></div><div id="ytPlayer"></div><div id="ytHasil"></div>';
+document.querySelector('main').appendChild(ytSec);
+
+const ytInput=document.getElementById('ytInput');
+const ytHasil=document.getElementById('ytHasil');
+const ytStatus=document.getElementById('ytStatus');
+const ytPlayer=document.getElementById('ytPlayer');
+
+async function cariLagu(){
+const q=ytInput.value.trim();
+if(!q)return;
+ytStatus.textContent='Lagi nyari "'+q+'" ...';
+ytHasil.innerHTML='';
+try{
+const r=await fetch('https://yt.lemnoslife.com/noKey/search?part=snippet&type=video&q='+encodeURIComponent(q));
+const data=await r.json();
+const items=(data.items||[]).filter(x=>x.id&&x.id.videoId);
+if(!items.length){ytStatus.textContent='Ga ketemu, coba judul lain.';return;}
+ytStatus.textContent='';
+ytHasil.innerHTML=items.map(x=>{
+const id=x.id.videoId;
+const judul=x.snippet.title;
+const gambar=x.snippet.thumbnails.medium.url;
+return '<div class="ytItem" data-id="'+id+'"><img src="'+gambar+'"><p>'+judul+'</p></div>';
+}).join('');
+document.querySelectorAll('.ytItem').forEach(function(el){
+el.addEventListener('click',function(){
+try{musik.pause();musikJalan=false;document.getElementById('tombolMusik').textContent='▶';}catch(e){}
+ytPlayer.style.display='block';
+ytPlayer.innerHTML='<iframe src="https://www.youtube.com/embed/'+el.dataset.id+'?autoplay=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+ytPlayer.scrollIntoView({behavior:'smooth',block:'center'});
+});
+});
+}catch(e){
+ytStatus.textContent='Pencariannya lagi gangguan, coba lagi bentar.';
+}
+}
+document.getElementById('ytBtn').addEventListener('click',cariLagu);
+ytInput.addEventListener('keydown',function(e){if(e.key==='Enter')cariLagu();});
+</script>
+<script>
+(function(){
+const inputLama=document.getElementById('ytInput');
+const btnLama=document.getElementById('ytBtn');
+const input=inputLama.cloneNode(true);
+const btn=btnLama.cloneNode(true);
+inputLama.replaceWith(input);
+btnLama.replaceWith(btn);
+const hasil=document.getElementById('ytHasil');
+const status=document.getElementById('ytStatus');
+const player=document.getElementById('ytPlayer');
+
+function tampil(daftar){
+status.textContent='';
+hasil.innerHTML=daftar.map(x=>'<div class="ytItem" data-id="'+x.id+'"><img src="'+x.gambar+'"><p>'+x.judul+'</p></div>').join('');
+hasil.querySelectorAll('.ytItem').forEach(function(el){
+el.addEventListener('click',function(){
+try{musik.pause();musikJalan=false;document.getElementById('tombolMusik').textContent='▶';}catch(e){}
+player.style.display='block';
+player.innerHTML='<iframe src="https://www.youtube.com/embed/'+el.dataset.id+'?autoplay=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+player.scrollIntoView({behavior:'smooth',block:'center'});
+});
+});
+}
+
+async function cari(){
+const q=input.value.trim();
+if(!q)return;
+status.textContent='Lagi nyari "'+q+'" ...';
+hasil.innerHTML='';
+const jalur=[
+async()=>{
+const r=await fetch('https://pipedapi.kavin.rocks/search?q='+encodeURIComponent(q)+'&filter=videos');
+const d=await r.json();
+return d.items.filter(x=>x.url&&x.url.includes('v=')).map(x=>({id:x.url.split('v=')[1],judul:x.title,gambar:x.thumbnail}));
+},
+async()=>{
+const r=await fetch('https://inv.nadeko.net/api/v1/search?q='+encodeURIComponent(q)+'&type=video');
+const d=await r.json();
+return d.filter(x=>x.videoId).map(x=>({id:x.videoId,judul:x.title,gambar:'https://i.ytimg.com/vi/'+x.videoId+'/mqdefault.jpg'}));
+},
+async()=>{
+const r=await fetch('https://yt.lemnoslife.com/noKey/search?part=snippet&type=video&q='+encodeURIComponent(q));
+const d=await r.json();
+return (d.items||[]).filter(x=>x.id&&x.id.videoId).map(x=>({id:x.id.videoId,judul:x.snippet.title,gambar:x.snippet.thumbnails.medium.url}));
+}
+];
+for(const j of jalur){
+try{
+const daftar=await j();
+if(daftar&&daftar.length){tampil(daftar.slice(0,12));return;}
+}catch(e){}
+}
+status.textContent='Semua jalur lagi gangguan, coba lagi bentar ya.';
+}
+btn.addEventListener('click',cari);
+input.addEventListener('keydown',function(e){if(e.key==='Enter')cari();});
+})();
+</script>
+<script>
+(function(){
+const inputLama=document.getElementById('ytInput');
+const btnLama=document.getElementById('ytBtn');
+const input=inputLama.cloneNode(true);
+const btn=btnLama.cloneNode(true);
+inputLama.replaceWith(input);
+btnLama.replaceWith(btn);
+const hasil=document.getElementById('ytHasil');
+const status=document.getElementById('ytStatus');
+const player=document.getElementById('ytPlayer');
+
+function tampil(daftar){
+status.textContent='';
+hasil.innerHTML=daftar.map(x=>'<div class="ytItem" data-id="'+x.id+'"><img src="https://i.ytimg.com/vi/'+x.id+'/mqdefault.jpg"><p>'+x.judul+'</p></div>').join('');
+hasil.querySelectorAll('.ytItem').forEach(function(el){
+el.addEventListener('click',function(){
+try{musik.pause();musikJalan=false;document.getElementById('tombolMusik').textContent='▶';}catch(e){}
+player.style.display='block';
+player.innerHTML='<iframe src="https://www.youtube.com/embed/'+el.dataset.id+'?autoplay=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+player.scrollIntoView({behavior:'smooth',block:'center'});
+});
+});
+}
+
+async function ambilJudul(id){
+try{
+const r=await fetch('https://noembed.com/embed?url=https://www.youtube.com/watch?v='+id);
+const d=await r.json();
+return d.title||'Video YouTube';
+}catch(e){return 'Video YouTube';}
+}
+
+async function cari(){
+const q=input.value.trim();
+if(!q)return;
+status.textContent='Lagi nyari "'+q+'" ...';
+hasil.innerHTML='';
+const target='https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const proxy=[
+'https://corsproxy.io/?url='+encodeURIComponent(target),
+'https://api.allorigins.win/raw?url='+encodeURIComponent(target),
+'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(target)
+];
+for(const p of proxy){
+try{
+const r=await fetch(p);
+const teks=await r.text();
+const cocok=[...teks.matchAll(/"videoId":"([A-Za-z0-9_-]{11})"/g)].map(m=>m[1]);
+const unik=[...new Set(cocok)].slice(0,12);
+if(unik.length){
+const judul=await Promise.all(unik.map(ambilJudul));
+tampil(unik.map((id,i)=>({id:id,judul:judul[i]})));
+return;
+}
+}catch(e){}
+}
+status.textContent='Masih ga bisa su, coba pencet CARI sekali lagi.';
+}
+btn.addEventListener('click',cari);
+input.addEventListener('keydown',function(e){if(e.key==='Enter')cari();});
+})();
+</script>
+<script>
+const kotakLagu=document.getElementById('ytBox');
+if(kotakLagu)kotakLagu.remove();
+</script>
+<div id="player" style="display:none"></div>
+<audio id="mp3"></audio>
+<div id="playlist"></div>
+<button onclick="togglePlay()">⏯ Play / Pause</button>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+const songs = [
+  {title:"Gata Only Slowend", yt:"nkjEQ5QORuE"},
+  {title:"Creep", yt:"XFkzRNyygfk"},
+  {title:"Antara Benci Dan Rindu", yt:"Z3JwYUBj6Zk"},
+  {title:"Yorr Music Special", yt:"EEiW9IDuVJ4"},
+  {title:"Mary On A Cross", yt:"NmxFxBiCrL4"},
+  {title:"Canon", yt:"XZgiNnGB8m4"},
+  {title:"Anatha ザイ", yt:"RAk86V7kgIU"},
+  {title:"Monolog", mp3:"https://files.catbox.moe/0luf3e.mp3"},
+];
+
+let player, current = -1;
+const audio = document.getElementById('mp3');
+
+function onYouTubeIframeAPIReady(){
+  player = new YT.Player('player', {height:'0', width:'0'});
+}
+function playSong(i){
+  current = i;
+  const s = songs[i];
+  if(s.mp3){
+    if(player) player.pauseVideo();
+    audio.src = s.mp3;
+    audio.play();
+  } else {
+    audio.pause();
+    player.loadVideoById(s.yt);
+  }
+}
+const list = document.getElementById('playlist');
+songs.forEach((s,i)=>{
+  const b = document.createElement('button');
+  b.textContent = (i+1) + ". " + s.title;
+  b.style.display = "block";
+  b.onclick = () => playSong(i);
+  list.appendChild(b);
+});
+function togglePlay(){
+  if(current === -1) return playSong(0);
+  if(songs[current].mp3){
+    audio.paused ? audio.play() : audio.pause();
+  } else {
+    player.getPlayerState() === 1 ? player.pauseVideo() : player.playVideo();
+  }
+}
+</script>
+<div id="ytPlayer" style="display:none"></div>
+<audio id="mp3Player"></audio>
+
+<div id="musicMenu">
+  <div id="musicHead">
+    <span>🎵 Pilih Lagu</span>
+    <button id="playPauseBtn">▶</button>
+  </div>
+  <div id="musicList"></div>
+</div>
+<button id="musicBtn">🎵</button>
+
+<style>
+#musicBtn{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;border:2px solid #ffb300;background:#000;color:#ffb300;font-size:24px;z-index:9999;cursor:pointer}
+#musicMenu{display:none;position:fixed;right:18px;bottom:86px;width:250px;background:rgba(0,0,0,.92);border:1px solid #ffb300;border-radius:16px;padding:12px;z-index:9999;color:#fff}
+#musicHead{display:flex;justify-content:space-between;align-items:center;color:#ffb300;font-weight:bold;margin-bottom:10px}
+#playPauseBtn{background:#ffb300;border:none;border-radius:50%;width:36px;height:36px;cursor:pointer}
+.songBtn{display:block;width:100%;text-align:left;background:#1a1a1a;color:#fff;border:1px solid #333;border-radius:10px;padding:10px;margin:6px 0;cursor:pointer}
+.songBtn.active{border-color:#ffb300;color:#ffb300}
+</style>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+const songs=[
+ {title:"Gata Only Slowend",yt:"nkjEQ5QORuE"},
+ {title:"Creep",yt:"XFkzRNyygfk"},
+ {title:"Antara Benci Dan Rindu",yt:"Z3JwYUBj6Zk"},
+ {title:"Yorr Music Special",yt:"EEiW9IDuVJ4"},
+ {title:"Mary On A Cross",yt:"NmxFxBiCrL4"},
+ {title:"Canon",yt:"XZgiNnGB8m4"},
+ {title:"Anatha ザイ",yt:"RAk86V7kgIU"},
+ {title:"Monolog",mp3:"https://files.catbox.moe/0luf3e.mp3"}
+];
+let player,current=-1,playing=false;
+const audio=document.getElementById('mp3Player');
+const menu=document.getElementById('musicMenu');
+const list=document.getElementById('musicList');
+const pp=document.getElementById('playPauseBtn');
+
+document.getElementById('musicBtn').onclick=()=>{
+  menu.style.display=menu.style.display==='block'?'none':'block';
+};
+function onYouTubeIframeAPIReady(){
+  player=new YT.Player('ytPlayer',{height:'0',width:'0'});
+}
+function playSong(i){
+  current=i; playing=true; pp.textContent='⏸';
+  document.querySelectorAll('.songBtn').forEach((b,j)=>b.classList.toggle('active',j===i));
+  if(songs[i].mp3){
+    if(player&&player.pauseVideo)player.pauseVideo();
+    audio.src=songs[i].mp3; audio.play();
+  }else{
+    audio.pause();
+    player.loadVideoById(songs[i].yt);
+  }
+}
+songs.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.className='songBtn';
+  b.textContent=(i+1)+'. '+s.title;
+  b.onclick=()=>playSong(i);
+  list.appendChild(b);
+});
+pp.onclick=()=>{
+  if(current===-1)return playSong(0);
+  if(songs[current].mp3){
+    audio.paused?audio.play():audio.pause();
+    playing=!audio.paused;
+  }else{
+    playing?player.pauseVideo():player.playVideo();
+    playing=!playing;
+  }
+  pp.textContent=playing?'⏸':'▶';
+};
+</script>
+<script>
+(function(){
+  var lama=document.getElementById('tombolMusik');
+  if(lama)lama.style.display='none';
+  try{musik.pause();}catch(e){}
+  var pl=document.getElementById('playlist');
+  if(pl)pl.style.display='none';
+  document.querySelectorAll('button').forEach(function(b){
+    if(b.textContent.indexOf('Play / Pause')>-1)b.style.display='none';
+  });
+
+  var lagu=[
+    {t:"Gata Only Slowend",yt:"nkjEQ5QORuE"},
+    {t:"Creep",yt:"XFkzRNyygfk"},
+    {t:"Antara Benci Dan Rindu",yt:"Z3JwYUBj6Zk"},
+    {t:"Yorr Music Special",yt:"EEiW9IDuVJ4"},
+    {t:"Mary On A Cross",yt:"NmxFxBiCrL4"},
+    {t:"Canon",yt:"XZgiNnGB8m4"},
+    {t:"Anatha ザイ",yt:"RAk86V7kgIU"},
+    {t:"Monolog",mp3:"https://files.catbox.moe/0luf3e.mp3"}
+  ];
+  var menu=document.getElementById('musicMenu');
+  var list=document.getElementById('musicList');
+  var btn=document.getElementById('musicBtn');
+  var pp=document.getElementById('playPauseBtn');
+  var mp3=document.getElementById('mp3Player');
+  var div=document.createElement('div');
+  div.id='ytMusikBaru'; div.style.display='none';
+  document.body.appendChild(div);
+
+  var yt=null,cur=-1,jalan=false;
+  var cek=setInterval(function(){
+    if(window.YT&&YT.Player){
+      clearInterval(cek);
+      yt=new YT.Player('ytMusikBaru',{height:'0',width:'0'});
+    }
+  },300);
+
+  function main(i){
+    cur=i; jalan=true; pp.textContent='⏸';
+    list.querySelectorAll('.songBtn').forEach(function(b,j){
+      b.classList.toggle('active',j===i);
+    });
+    if(lagu[i].mp3){
+      if(yt&&yt.pauseVideo)yt.pauseVideo();
+      mp3.src=lagu[i].mp3; mp3.play();
+    }else{
+      mp3.pause();
+      if(yt&&yt.loadVideoById)yt.loadVideoById(lagu[i].yt);
+    }
+  }
+  list.innerHTML='';
+  lagu.forEach(function(s,i){
+    var b=document.createElement('button');
+    b.className='songBtn';
+    b.textContent=(i+1)+'. '+s.t;
+    b.onclick=function(){main(i);};
+    list.appendChild(b);
+  });
+  btn.onclick=function(){
+    menu.style.display=menu.style.display==='block'?'none':'block';
+  };
+  pp.onclick=function(){
+    if(cur===-1)return main(0);
+    if(lagu[cur].mp3){
+      mp3.paused?mp3.play():mp3.pause();
+      jalan=!mp3.paused;
+    }else if(yt){
+      jalan?yt.pauseVideo():yt.playVideo();
+      jalan=!jalan;
+    }
+    pp.textContent=jalan?'⏸':'▶';
+  };
+})();
+</script>
+<script>
+try{
+  musik.pause();
+  musik.loop=false;
+  musik.removeAttribute('src');
+  musik.load();
+  musik.play=function(){return Promise.resolve();};
+}catch(e){}
+</script>
