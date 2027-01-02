@@ -233,3 +233,150 @@ html{overscroll-behavior:none}
 .produk a:active{transform:scale(.98)}
 </style>
 <script>
+const panelData=[
+['3GB PANEL','6.500','100%','3048 MB','5500 MB'],
+['4GB PANEL','7.500','125%','4048 MB','6548 MB'],
+['5GB PANEL','8.000','160%','5048 MB','7544 MB'],
+['6GB PANEL','9.500','180%','6048 MB','8528 MB'],
+['7GB PANEL','11.000','220%','7048 MB','10579 MB'],
+['8GB PANEL','12.500','250%','8049 MB','11700 MB'],
+['UNLI PANEL','16.500','290%','Unlimited','Unlimited']
+];
+const sec=document.createElement('section');
+sec.id='panelPromo';
+sec.innerHTML='<h2>PANEL <span>YORR OFFICIAL</span></h2>'+
+'<p class="sub">Panel Public cocok untuk run script berat.<br>Harga tinggi, kualitas lebih tinggi.</p>'+
+panelData.map(p=>{
+const detail='•'+p[0]+'•\n- produk : yorr panel public\n- ram : '+p[0].replace(' PANEL','').toLowerCase()+'\n- cpu limit : '+p[2]+'\n- ram memory : '+p[3].toLowerCase()+'\n- storage : '+p[4].toLowerCase()+'\n- harga panel : '+p[1]+'Rb';
+const link='https://wa.me/6283844183164?text='+encodeURIComponent('HALO KAK YORR AKU MAU BELI '+p[0]+'\n\n'+detail);
+return '<div class="produk"><h3>•'+p[0]+'•</h3><pre>'+detail+'</pre><a href="'+link+'">🛒 Order '+p[0]+'</a></div>';
+}).join('');
+document.querySelector('main').appendChild(sec);
+</script>
+<style>
+#panelPromo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#panelPromo h2,#panelPromo .sub{grid-column:1/-1}
+.produk{margin-bottom:0;padding:14px 12px;border-radius:16px}
+.produk h3{font-size:15px}
+.produk pre{font-size:11px;line-height:1.7;margin:10px 0 12px;word-break:break-word}
+.produk a{padding:11px 4px;font-size:12px;border-radius:10px}
+</style>
+<script>
+window.addEventListener('load',function(){
+setTimeout(function(){
+const teks=[
+'> Halo semuanya, kenalin nama aku YorrOllivia.',
+'> Umur aku 18 tahun dan aku tinggal di Jakarta Pusat.',
+'> Selamat datang di Web Yorr Official, tempat kecil yang aku buat sendiri dari nol.',
+'',
+'> Aku suka banget buat-buat program dan script bot.',
+'> Awalnya cuma penasaran, kok bisa sih bot bales chat sendiri, jalanin perintah, sampe bantu orang jualan?',
+'> Dari rasa penasaran itu aku mulai belajar pelan-pelan, nyoba, error, benerin lagi, error lagi, sampe akhirnya bisa.',
+'> Dulu satu error kecil aja bisa bikin aku stuck berjam-jam, sekarang error itu justru jadi petunjuk buat benerinnya.',
+'',
+'> Buat aku, ngoding itu seru karena dari tulisan doang bisa jadi sesuatu yang beneran kepake.',
+'> Satu baris kode bisa jadi menu, satu perintah bisa jadi fitur, dan satu script bisa bantu banyak orang.',
+'> Aku suka bikin script bot, panel, sama web-web kecil kayak yang lagi kamu buka sekarang ini.',
+'> Setiap project yang aku buat selalu aku coba sendiri dulu, aku utak-atik sampe bener-bener jalan.',
+'',
+'> Di sini aku juga nyediain panel buat kamu yang mau jalanin script bot tanpa ribet.',
+'> Panelnya aku buat biar ringan, gampang dipake, dan cocok buat script yang berat sekalipun.',
+'> Kalo kamu baru mulai belajar bot, tenang aja, semua orang juga mulai dari ga bisa apa-apa.',
+'> Yang penting berani nyoba dulu, jangan takut error, karena dari error itu kita belajar.',
+'',
+'> Mimpi aku sederhana, pengen terus berkembang dan bikin karya yang makin bagus dari hari ke hari.',
+'> Web ini bukan cuma buat perkenalan, tapi juga bukti kalo aku beneran serius di dunia ini.',
+'> Makasih ya udah mampir dan baca sampe sejauh ini ke Web Yorr Official.',
+'> Jangan lupa scroll ke bawah, di bawah ada panel-panel yang bisa kamu liat-liat dulu.'
+];
+const calon=[...document.querySelectorAll('div,p,pre,section')].filter(e=>e.textContent.includes('Halo semuanya')&&e.textContent.includes('Makasih'));
+calon.sort((a,b)=>a.textContent.length-b.textContent.length);
+if(!calon[0])return;
+const baru=calon[0].cloneNode(false);
+baru.innerHTML=teks.map(t=>t===''?'&nbsp;':t).join('<br>');
+baru.style.whiteSpace='pre-wrap';
+calon[0].replaceWith(baru);
+},300);
+});
+</script>
+<style>
+.produk{position:relative;overflow:hidden;opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(24px);transition:opacity .7s ease,clip-path .9s ease,transform .7s ease}
+.produk.muncul{opacity:1;clip-path:inset(0 0 0 0);transform:translateY(0)}
+.produk::after{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:#ffc400;box-shadow:0 0 18px #ffc400,0 0 40px rgba(255,196,0,.7);opacity:0;pointer-events:none}
+.produk.muncul::after{animation:scanKotak .9s ease forwards}
+@keyframes scanKotak{0%{top:0;opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
+</style>
+<script>
+const kotakPanel=document.querySelectorAll('.produk');
+const pengamat=new IntersectionObserver(function(isi){
+isi.forEach(function(x){
+if(x.isIntersecting){
+const urutan=[...kotakPanel].indexOf(x.target);
+x.target.style.transitionDelay=(urutan%2)*0.22+'s';
+x.target.style.setProperty('--d',(urutan%2)*0.22+'s');
+setTimeout(function(){x.target.classList.add('muncul')},(urutan%2)*220);
+pengamat.unobserve(x.target);
+}
+});
+},{threshold:0.12});
+kotakPanel.forEach(k=>pengamat.observe(k));
+</script>
+<script>
+function cekKotak(){
+document.querySelectorAll('.produk').forEach(function(k,i){
+const posisi=k.getBoundingClientRect();
+if(posisi.top<window.innerHeight-40 && !k.classList.contains('muncul')){
+setTimeout(function(){k.classList.add('muncul')},(i%2)*220);
+}
+});
+}
+window.addEventListener('scroll',cekKotak,{passive:true});
+window.addEventListener('touchmove',cekKotak,{passive:true});
+setInterval(cekKotak,400);
+cekKotak();
+</script>
+<script>
+setInterval(function(){
+document.querySelectorAll('.produk').forEach(function(k){
+const posisi=k.getBoundingClientRect();
+if(posisi.top>window.innerHeight-20){
+k.style.transitionDelay='0s';
+k.classList.remove('muncul');
+}
+});
+},200);
+</script>
+<style>
+#tombolMusik{position:fixed;right:16px;bottom:16px;z-index:99;width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,196,0,.7);background:rgba(0,0,0,.7);color:#ffc400;font-size:24px;box-shadow:0 0 18px rgba(255,196,0,.45)}
+#tombolMusik:active{transform:scale(.94)}
+</style>
+<button id="tombolMusik">▶</button>
+<script>
+const musik=new Audio('https://files.catbox.moe/0luf3e.mp3');
+musik.loop=true;
+musik.volume=0.55;
+musik.preload='auto';
+const tombolMusik=document.getElementById('tombolMusik');
+let musikJalan=false;
+function nyalakanMusik(){
+musik.play().then(function(){
+musikJalan=true;
+tombolMusik.textContent='❚❚';
+}).catch(function(){});
+}
+function matikanMusik(){
+musik.pause();
+musikJalan=false;
+tombolMusik.textContent='▶';
+}
+document.addEventListener('touchstart',function(){
+if(!musikJalan)nyalakanMusik();
+},{once:true});
+document.addEventListener('click',function(){
+if(!musikJalan)nyalakanMusik();
+},{once:true});
+tombolMusik.addEventListener('click',function(e){
+e.stopPropagation();
+if(musikJalan){matikanMusik()}else{nyalakanMusik()}
+});
+</script>
