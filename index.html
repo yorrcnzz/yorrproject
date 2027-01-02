@@ -781,3 +781,33 @@ try{
   musik.play=function(){return Promise.resolve();};
 }catch(e){}
 </script>
+<div id="tm" style="position:fixed;left:12px;bottom:12px;z-index:99999;font-family:sans-serif">
+<button id="tmb" style="background:#111;color:#fff;border:1px solid #fff;border-radius:20px;padding:10px 16px">+ Tambah Musik</button>
+<div id="tmp" style="display:none;background:#111;color:#fff;border:1px solid #444;border-radius:14px;padding:14px;width:260px;margin-top:8px">
+<input id="tmt" placeholder="Judul lagu" style="width:100%;padding:9px;margin-bottom:8px;box-sizing:border-box">
+<input id="tmf" type="file" accept="audio/*" style="width:100%;margin-bottom:8px">
+<button id="tmu" style="width:100%;padding:10px">Upload</button>
+<div id="tms" style="font-size:12px;margin:8px 0"></div>
+<div id="tml"></div>
+<audio id="tma" controls style="width:100%;margin-top:8px;display:none"></audio>
+</div></div>
+<script>
+const SU="https://gxgnazetugxmybqqxbdj.supabase.co",SK="sb_publishable_LhMVpoLYvlsUtQx0nZ16jQ_g3veelK6";
+const H={apikey:SK,Authorization:"Bearer "+SK};
+tmb.onclick=()=>{tmp.style.display=tmp.style.display=="none"?"block":"none";muat()};
+async function muat(){
+ let r=await fetch(SU+"/rest/v1/songs?select=*&order=created_at.asc",{headers:H});
+ let d=await r.json();tml.innerHTML="";
+ d.forEach((s,i)=>{let b=document.createElement("button");b.textContent=(i+1)+". "+s.title;b.style="display:block;width:100%;text-align:left;padding:8px;margin:4px 0";b.onclick=()=>{tma.src=s.url;tma.style.display="block";tma.play()};tml.appendChild(b)});
+}
+tmu.onclick=async()=>{
+ let f=tmf.files[0];if(!f||!tmt.value)return tms.textContent="Isi judul + pilih audio dulu";
+ tms.textContent="Uploading...";
+ let n=Date.now()+"_"+f.name.replace(/[^a-zA-Z0-9.]/g,"_");
+ let r=await fetch(SU+"/storage/v1/object/music/"+n,{method:"POST",headers:{...H,"Content-Type":f.type},body:f});
+ if(!r.ok)return tms.textContent="Gagal upload";
+ let url=SU+"/storage/v1/object/public/music/"+n;
+ await fetch(SU+"/rest/v1/songs",{method:"POST",headers:{...H,"Content-Type":"application/json"},body:JSON.stringify({title:tmt.value,url})});
+ tms.textContent="Berhasil, udah kesebar buat semua orang";muat();
+};
+</script>
